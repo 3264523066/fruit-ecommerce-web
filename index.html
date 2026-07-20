@@ -1,0 +1,1151 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>鸿云可及（深圳）电子商务有限公司</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    :root {
+      --primary-red: #e74c3c;  /* 明亮的红色 */
+      --primary-gold: #f39c12;  /* 橙色替代金色 */
+      --secondary-red: #c0392b;  /* 深红色 */
+      --secondary-gold: #d35400;  /* 深橙色 */
+      --text-dark: #2a2a2a;  /* 近黑色文字 */
+      --text-light: #ffffff;  /* 白色文字 */
+      --highlight-color: #e74c3c;  /* 使用红色作为强调色 */
+      --card-bg: #ffffff;  /* 白色卡片背景 */
+      --section-bg: #fff5f0;  /* 淡橙红色背景 */
+      --button-hover: #d35400;  /* 深橙色按钮悬停 */
+      --button-bg: var(--primary-gold);  /* 橙色按钮背景 */
+      --button-text: #ffffff;  /* 按钮文字为白色 */
+      --shadow-sm: 0 4px 6px rgba(231, 76, 60, 0.1);
+      --shadow-md: 0 6px 12px rgba(231, 76, 60, 0.15);
+      --shadow-lg: 0 10px 20px rgba(231, 76, 60, 0.2);
+      --transition: all 0.3s ease;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      background-color: #fff5f0;  /* 淡橙红色背景 */
+      color: var(--text-dark);
+      line-height: 1.6;
+      padding: 0;
+      margin: 0;
+      overflow-x: hidden;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+      transition: var(--transition);
+    }
+
+    ul {
+      list-style: none;
+    }
+
+    /* 页头样式 */
+    header {
+      background: linear-gradient(to right, #e74c3c, #f39c12);  /* 从红到橙的渐变 */
+      color: var(--text-light);
+      padding: 1rem 5%;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: var(--shadow-md);
+      transition: var(--transition);
+      border-bottom: 3px solid var(--primary-gold);
+    }
+
+    .logo-container {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .logo-container img {
+      height: 45px;
+      transition: var(--transition);
+      border: 2px solid var(--primary-gold);
+      border-radius: 50%;
+    }
+
+    .company-name {
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: var(--primary-gold);
+      text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+    }
+
+    header nav {
+      display: flex;
+      gap: 2rem;
+    }
+
+    header nav a {
+      color: var(--text-light);
+      font-weight: 500;
+      font-size: 1rem;
+      position: relative;
+      padding: 0.5rem 0;
+    }
+
+    header nav a::after {
+      content: '';
+      position: absolute;
+      width: 0;
+      height: 2px;
+      bottom: 0;
+      left: 0;
+      background-color: var(--primary-gold);
+      transition: var(--transition);
+    }
+
+    header nav a:hover {
+      color: var(--primary-gold);
+    }
+
+    header nav a:hover::after {
+      width: 100%;
+    }
+
+    .mobile-menu-btn {
+      display: none;
+      background: none;
+      border: none;
+      color: var(--text-light);
+      font-size: 1.5rem;
+      cursor: pointer;
+    }
+
+    /* 英雄区域样式 */
+    .hero {
+      height: 80vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      background: linear-gradient(to right, rgba(231, 76, 60, 0.9), rgba(243, 156, 18, 0.9)), url('https://images.unsplash.com/photo-1591696205602-2f950c417cb9?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80');
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      color: var(--text-light);
+      position: relative;
+      padding: 0 1rem;
+      border-bottom: 5px solid var(--primary-gold);
+    }
+
+    .hero h1 {
+      font-size: 3.5rem;
+      margin-bottom: 1.5rem;
+      font-weight: 700;
+      animation: fadeInUp 1s ease;
+      text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+    }
+
+    .hero p {
+      font-size: 1.5rem;
+      margin-bottom: 2.5rem;
+      font-weight: 300;
+      max-width: 800px;
+      animation: fadeInUp 1s ease 0.2s;
+      animation-fill-mode: both;
+      color: var(--text-light);
+    }
+
+    .hero-btn {
+      background-color: var(--primary-gold);
+      color: var(--text-light);
+      padding: 1rem 2.5rem;
+      border: none;
+      font-weight: 600;
+      font-size: 1.1rem;
+      cursor: pointer;
+      border-radius: 50px;
+      transition: var(--transition);
+      animation: fadeInUp 1s ease 0.4s;
+      animation-fill-mode: both;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      box-shadow: var(--shadow-md);
+      border: 2px solid transparent;
+    }
+
+    .hero-btn:hover {
+      background-color: var(--primary-red);
+      color: var(--text-light);
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-lg);
+      border: 2px solid var(--text-light);
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes pulse {
+      0% {
+        transform: scale(1);
+      }
+      50% {
+        transform: scale(1.05);
+      }
+      100% {
+        transform: scale(1);
+      }
+    }
+
+    /* 内容区布局 */
+    .main-container {
+      display: flex;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 4rem 2rem;
+      gap: 3rem;
+    }
+
+    /* 侧边栏样式 */
+    .sidebar {
+      flex: 0.25;
+      position: sticky;
+      top: 100px;
+      height: fit-content;
+      background-color: var(--card-bg);
+      padding: 2rem;
+      border-radius: 10px;
+      box-shadow: var(--shadow-sm);
+      transition: var(--transition);
+      border-left: 3px solid var(--primary-red);
+    }
+
+    .sidebar:hover {
+      box-shadow: var(--shadow-md);
+    }
+
+    .sidebar h2 {
+      color: var(--primary-red);
+      font-size: 1.5rem;
+      margin-bottom: 1.5rem;
+      position: relative;
+      padding-bottom: 0.5rem;
+    }
+
+    .sidebar h2::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 50px;
+      height: 3px;
+      background-color: var(--primary-gold);
+    }
+
+    .sidebar ul li {
+      margin-bottom: 1rem;
+      transition: var(--transition);
+    }
+
+    .sidebar ul li a {
+      display: block;
+      padding: 0.5rem 0;
+      color: var(--text-dark);
+      font-weight: 500;
+      transition: var(--transition);
+      border-left: 3px solid transparent;
+      padding-left: 10px;
+    }
+
+    .sidebar ul li a:hover {
+      color: var(--primary-red);
+      border-left: 3px solid var(--primary-gold);
+      padding-left: 15px;
+    }
+
+    .sidebar ul li a i {
+      color: var(--primary-red);
+      margin-right: 5px;
+    }
+
+    /* 内容区样式 */
+    .content {
+      flex: 0.75;
+      display: flex;
+      flex-direction: column;
+      gap: 3rem;
+    }
+
+    .card {
+      background-color: var(--card-bg);
+      padding: 2.5rem;
+      border-radius: 10px;
+      box-shadow: var(--shadow-sm);
+      transition: var(--transition);
+      position: relative;
+      overflow: hidden;
+      border-top: 3px solid var(--primary-gold);
+    }
+
+    .card:hover {
+      box-shadow: var(--shadow-md);
+      transform: translateY(-5px);
+    }
+
+    .card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 5px;
+      height: 100%;
+      background-color: var(--primary-red);
+    }
+
+    .card h2 {
+      color: var(--primary-red);
+      margin-bottom: 1.5rem;
+      font-size: 2rem;
+      position: relative;
+      display: inline-block;
+    }
+
+    .card h2::after {
+      content: '';
+      position: absolute;
+      bottom: -5px;
+      left: 0;
+      width: 70%;
+      height: 3px;
+      background-color: var(--primary-gold);
+    }
+
+    .card p {
+      font-size: 1.1rem;
+      line-height: 1.8;
+      color: var(--text-dark);
+    }
+
+    /* 服务项目样式 */
+    .service-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+    }
+
+    .service-block {
+      background-color: var(--section-bg);
+      padding: 2rem;
+      border-radius: 10px;
+      box-shadow: var(--shadow-sm);
+      transition: var(--transition);
+      position: relative;
+      overflow: hidden;
+      z-index: 1;
+      border: 1px solid rgba(231, 76, 60, 0.1);
+    }
+
+    .service-block::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: var(--primary-gold);
+      z-index: -1;
+      transform: scaleY(0);
+      transform-origin: bottom;
+      transition: transform 0.4s ease;
+      opacity: 0.3;
+    }
+
+    .service-block:hover::before {
+      transform: scaleY(1);
+    }
+
+    .service-block:hover {
+      box-shadow: var(--shadow-md);
+      transform: translateY(-5px);
+    }
+
+    .service-block h3 {
+      color: var(--primary-red);
+      font-size: 1.5rem;
+      margin-bottom: 1rem;
+      font-weight: 600;
+      transition: var(--transition);
+    }
+
+    .service-block:hover h3 {
+      color: var(--secondary-red);
+    }
+
+    .service-block i {
+      color: var(--primary-gold);
+      margin-right: 8px;
+    }
+
+    .service-block p {
+      font-size: 1rem;
+      margin-bottom: 1.5rem;
+      color: var(--text-dark);
+    }
+
+    .service-block ul {
+      margin-bottom: 1.5rem;
+      padding-left: 1.5rem;
+    }
+
+    .service-block ul li {
+      margin-bottom: 0.5rem;
+      position: relative;
+      padding-left: 0.5rem;
+    }
+
+    .service-block ul li::before {
+      content: '•';
+      color: var(--primary-red);
+      font-weight: bold;
+      position: absolute;
+      left: -1rem;
+    }
+
+    .service-btn {
+      background-color: var(--primary-gold);
+      color: var(--text-light);
+      padding: 0.75rem 1.5rem;
+      border: none;
+      font-weight: 600;
+      font-size: 1rem;
+      cursor: pointer;
+      border-radius: 50px;
+      transition: var(--transition);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      box-shadow: var(--shadow-sm);
+      border: 2px solid transparent;
+    }
+
+    .service-btn:hover {
+      background-color: var(--primary-red);
+      color: var(--text-light);
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-md);
+      border: 2px solid var(--text-light);
+    }
+
+    /* 政府新闻模块样式 */
+    .news-tabs {
+      display: flex;
+      margin-bottom: 2rem;
+      border-bottom: 2px solid #f0f0f0;
+    }
+
+    .news-tab {
+      background: none;
+      border: none;
+      padding: 1rem 2rem;
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--text-dark);
+      cursor: pointer;
+      transition: all 0.3s ease;
+      border-bottom: 3px solid transparent;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .news-tab:hover {
+      color: var(--primary-red);
+      background: rgba(231, 76, 60, 0.05);
+    }
+
+    .news-tab.active {
+      color: var(--primary-red);
+      border-bottom-color: var(--primary-red);
+      background: rgba(231, 76, 60, 0.1);
+    }
+
+    .news-content {
+      display: none;
+    }
+
+    .news-content.active {
+      display: block;
+    }
+
+    .news-list {
+      margin-bottom: 2rem;
+    }
+
+    .news-item {
+      padding: 1.5rem;
+      border: 1px solid #e0e0e0;
+      border-radius: 8px;
+      margin-bottom: 1rem;
+      transition: all 0.3s ease;
+      background: #fff;
+    }
+
+    .news-item:hover {
+      border-color: var(--primary-red);
+      box-shadow: 0 4px 15px rgba(231, 76, 60, 0.1);
+      transform: translateY(-2px);
+    }
+
+    .news-date {
+      color: var(--primary-red);
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+    }
+
+    .news-title {
+      margin: 0 0 1rem 0;
+      font-size: 1.1rem;
+      line-height: 1.4;
+    }
+
+    .news-title a {
+      color: var(--text-dark);
+      text-decoration: none;
+      transition: color 0.3s ease;
+    }
+
+    .news-title a:hover {
+      color: var(--primary-red);
+    }
+
+    .news-summary {
+      color: #666;
+      line-height: 1.6;
+      margin-bottom: 1rem;
+    }
+
+    .news-source {
+      color: #888;
+      font-size: 0.9rem;
+      font-style: italic;
+    }
+
+    .news-more {
+      text-align: center;
+      padding-top: 1rem;
+      border-top: 1px solid #f0f0f0;
+    }
+
+    /* 页脚样式 */
+    .footer {
+      background: linear-gradient(to right, #e74c3c, #f39c12);  /* 从红到橙的渐变 */
+      color: var(--text-light);
+      padding: 3rem 5%;
+      font-size: 0.9rem;
+      box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.1);
+      border-top: 3px solid var(--primary-gold);
+    }
+
+    .footer-content {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 2rem;
+    }
+
+    .footer-section h3 {
+      color: var(--text-light);
+      margin-bottom: 1.5rem;
+      font-size: 1.2rem;
+      position: relative;
+      padding-bottom: 0.5rem;
+      text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+    }
+
+    .footer-section h3::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 30px;
+      height: 2px;
+      background-color: var(--text-light);
+    }
+
+    .footer-section p {
+      margin-bottom: 1rem;
+    }
+
+    .footer-links a {
+      display: block;
+      margin-bottom: 0.8rem;
+      color: var(--text-light);
+      opacity: 0.8;
+      transition: var(--transition);
+    }
+
+    .footer-links a:hover {
+      color: var(--primary-gold);
+      opacity: 1;
+      transform: translateX(5px);
+    }
+
+    .social-icons {
+      display: flex;
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+
+    .social-icon {
+      width: 35px;
+      height: 35px;
+      border-radius: 50%;
+      background-color: rgba(255, 255, 255, 0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: var(--transition);
+      border: 1px solid var(--text-light);
+    }
+
+    .social-icon:hover {
+      background-color: var(--text-light);
+      color: var(--primary-red);
+      transform: translateY(-3px);
+    }
+
+    .copyright {
+      text-align: center;
+      padding-top: 2rem;
+      margin-top: 2rem;
+      border-top: 1px solid var(--primary-gold);
+      color: rgba(255, 255, 255, 0.7);
+    }
+
+    .highlight-text {
+      color: var(--text-light);
+      font-weight: 600;
+      text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+    }
+
+    .animated-pulse {
+      animation: pulse 2s infinite;
+    }
+
+    /* 响应式设计 */
+    @media (max-width: 992px) {
+      .main-container {
+        flex-direction: column;
+        padding: 2rem 1rem;
+      }
+
+      .sidebar {
+        position: static;
+        flex: 1;
+        margin-bottom: 2rem;
+      }
+
+      .content {
+        flex: 1;
+      }
+
+      .hero h1 {
+        font-size: 2.8rem;
+      }
+    }
+
+    @media (max-width: 768px) {
+      header {
+        padding: 1rem;
+      }
+
+      header nav {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background-color: var(--primary-red);
+        padding: 1rem;
+        flex-direction: column;
+        gap: 0;
+        box-shadow: var(--shadow-md);
+      }
+
+      header nav.active {
+        display: flex;
+      }
+
+      header nav a {
+        padding: 1rem;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      }
+
+      .mobile-menu-btn {
+        display: block;
+      }
+
+      .hero h1 {
+        font-size: 2.3rem;
+      }
+
+      .hero p {
+        font-size: 1.2rem;
+      }
+
+      .card {
+        padding: 1.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo-container">
+      <img src="logo.jpg" alt="鸿云可及 Logo" />
+      <div class="company-name">鸿云可及（深圳）电子商务有限公司</div>
+    </div>
+    <nav id="main-nav">
+      <a href="#about"><i class="fas fa-info-circle"></i> 关于我们</a>
+      <a href="#services"><i class="fas fa-briefcase"></i> 产品/服务</a>
+      <a href="#news"><i class="fas fa-newspaper"></i> 政府新闻</a>
+      <a href="#jobs"><i class="fas fa-user-tie"></i> 招聘信息</a>
+      <a href="#contact"><i class="fas fa-envelope"></i> 联系方式</a>
+    </nav>
+    <button class="mobile-menu-btn" id="mobile-menu-btn">
+      <i class="fas fa-bars"></i>
+    </button>
+  </header>
+
+  <section class="hero">
+    <h1>科技助农 · 安全信息 · 源头直采</h1>
+    <p>高端水果、药材、电商小程序与政务信息服务，<span class="highlight-text animated-pulse">一站式平台</span></p>
+    <button class="hero-btn" onclick="window.open('https://www.taobao.com', '_blank')">立即购物 <i class="fas fa-arrow-right"></i></button>
+  </section>
+
+  <div class="main-container">
+    <aside class="sidebar">
+      <h2>导航</h2>
+      <ul>
+        <li><a href="#about"><i class="fas fa-info-circle"></i> 关于我们</a></li>
+        <li><a href="#services"><i class="fas fa-briefcase"></i> 产品/服务</a></li>
+        <li><a href="#news"><i class="fas fa-newspaper"></i> 政府新闻</a></li>
+        <li><a href="#jobs"><i class="fas fa-user-tie"></i> 招聘信息</a></li>
+        <li><a href="#contact"><i class="fas fa-envelope"></i> 联系方式</a></li>
+      </ul>
+    </aside>
+    <div class="content">
+      <section id="about" class="card">
+        <h2>关于我们</h2>
+        <p>鸿云可及是一家政务信息服务、助农产品推广、药材批发及线上高端水果销售为一体的创新型电子商务公司。我们致力于科技赋能农业与安全，服务个人与企业客户。</p>
+      </section>
+
+      <section id="services" class="card">
+        <h2>我们的服务</h2>
+        <div class="service-row">
+          <div class="service-block">
+            <h3><i class="fas fa-apple-alt"></i> 高端水果零售与批发</h3>
+            <p>我们提供高品质的新鲜水果，专注于水果的零售和批发，确保每一颗水果都经过严格的筛选。</p>
+            <ul>
+              <li>新鲜苹果</li>
+              <li>进口橙子</li>
+              <li>有机葡萄</li>
+              <li>进口蓝莓</li>
+            </ul>
+            <button class="service-btn" onclick="window.location.href='fruit-details.html'">了解更多 <i class="fas fa-arrow-right"></i></button>
+          </div>
+
+          <div class="service-block">
+            <h3><i class="fas fa-seedling"></i> 助农产品销售平台</h3>
+            <p>通过我们的平台，帮助农民朋友推广他们的农产品，实现更广泛的市场覆盖。</p>
+            <ul>
+              <li>新鲜蔬菜</li>
+              <li>农家蜂蜜</li>
+              <li>有机大米</li>
+              <li>土鸡蛋</li>
+            </ul>
+            <button class="service-btn" onclick="window.location.href='farm-platform-details.html'">了解更多 <i class="fas fa-arrow-right"></i></button>
+          </div>
+        </div>
+      </section>
+
+      <section id="news" class="card">
+        <h2>政府新闻</h2>
+        <p style="margin-bottom: 2rem; color: var(--text-dark); font-style: italic;">（此处可集成 API 或 RSS 动态获取政务要闻、招标公告）</p>
+        
+        <div class="news-tabs">
+          <button class="news-tab active" onclick="showNewsTab('government')">
+            <i class="fas fa-landmark"></i> 政务要闻
+          </button>
+          <button class="news-tab" onclick="showNewsTab('bidding')">
+            <i class="fas fa-gavel"></i> 招标公告
+          </button>
+        </div>
+        
+        <div id="government-news" class="news-content active">
+          <div class="news-list">
+            <div class="news-item">
+              <div class="news-date">2025-01-15</div>
+              <h4 class="news-title">
+                <a href="#">深圳市推进数字农业发展实施方案发布</a>
+              </h4>
+              <p class="news-summary">为加快推进数字农业发展，提升农业现代化水平，深圳市政府发布了数字农业发展实施方案...</p>
+              <div class="news-source">来源：深圳市政府网</div>
+            </div>
+            
+            <div class="news-item">
+              <div class="news-date">2025-01-14</div>
+              <h4 class="news-title">
+                <a href="#">关于支持农产品电商平台发展的若干措施</a>
+              </h4>
+              <p class="news-summary">为促进农产品电商平台健康发展，助力乡村振兴，现制定以下支持措施...</p>
+              <div class="news-source">来源：农业农村部</div>
+            </div>
+            
+            <div class="news-item">
+              <div class="news-date">2025-01-13</div>
+              <h4 class="news-title">
+                <a href="#">食品安全监管新规定正式实施</a>
+              </h4>
+              <p class="news-summary">新修订的食品安全监管规定今日正式实施，对电商平台食品销售提出更严格要求...</p>
+              <div class="news-source">来源：市场监管总局</div>
+            </div>
+          </div>
+          
+          <div class="news-more">
+            <button class="service-btn" onclick="showMoreNews('government')">查看更多政务要闻 <i class="fas fa-arrow-right"></i></button>
+          </div>
+        </div>
+        
+        <div id="bidding-news" class="news-content">
+          <div class="news-list">
+            <div class="news-item">
+              <div class="news-date">2025-01-15</div>
+              <h4 class="news-title">
+                <a href="#">深圳市农产品配送服务采购项目招标公告</a>
+              </h4>
+              <p class="news-summary">项目编号：SZ2025-001，采购预算：500万元，投标截止时间：2025年2月15日...</p>
+              <div class="news-source">发布机构：深圳市政府采购中心</div>
+            </div>
+            
+            <div class="news-item">
+              <div class="news-date">2025-01-14</div>
+              <h4 class="news-title">
+                <a href="#">电商平台技术服务外包项目竞争性谈判公告</a>
+              </h4>
+              <p class="news-summary">项目编号：GD2025-002，预算金额：300万元，报名截止时间：2025年2月10日...</p>
+              <div class="news-source">发布机构：广东省政府采购网</div>
+            </div>
+            
+            <div class="news-item">
+              <div class="news-date">2025-01-12</div>
+              <h4 class="news-title">
+                <a href="#">农业信息化建设项目公开招标公告</a>
+              </h4>
+              <p class="news-summary">项目编号：NY2025-003，采购预算：800万元，开标时间：2025年2月20日...</p>
+              <div class="news-source">发布机构：农业农村部采购中心</div>
+            </div>
+          </div>
+          
+          <div class="news-more">
+            <button class="service-btn" onclick="showMoreNews('bidding')">查看更多招标公告 <i class="fas fa-arrow-right"></i></button>
+          </div>
+        </div>
+      </section>
+
+      <section id="jobs" class="card">
+        <h2>招聘信息</h2>
+        <p>我们欢迎有志于电商、数据服务与农业创新领域的你加入。敬请关注我们的招聘通道。</p>
+      </section>
+
+      <section id="contact" class="card">
+        <h2>联系方式</h2>
+        <p><i class="fas fa-phone"></i> 电话：13810116297、18601987884<br />
+        <i class="fas fa-envelope"></i> 邮箱：hongyunkejiEcommerce@outlook.com</p>
+      </section>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="footer-content">
+      <div class="footer-section">
+        <h3>关于我们</h3>
+        <p>鸿云可及是一家创新型电子商务公司，致力于科技赋能农业与安全，服务个人与企业客户。</p>
+        <div class="social-icons">
+          <a href="#" class="social-icon"><i class="fab fa-weixin"></i></a>
+          <a href="#" class="social-icon"><i class="fab fa-weibo"></i></a>
+          <a href="#" class="social-icon"><i class="fab fa-qq"></i></a>
+        </div>
+      </div>
+      <div class="footer-section">
+        <h3>快速链接</h3>
+        <div class="footer-links">
+          <a href="#about">关于我们</a>
+          <a href="#services">产品/服务</a>
+          <a href="#news">政府新闻</a>
+          <a href="#jobs">招聘信息</a>
+          <a href="#contact">联系方式</a>
+        </div>
+      </div>
+      <div class="footer-section">
+        <h3>联系我们</h3>
+        <p><i class="fas fa-phone"></i> 13810116297、18601987884</p>
+        <p><i class="fas fa-envelope"></i> hongyunkejiEcommerce@outlook.com</p>
+        <p><i class="fas fa-map-marker-alt"></i> 深圳市</p>
+      </div>
+    </div>
+    <div class="copyright">
+      &copy; 2025 鸿云可及（深圳）电子商务有限公司 | 正在办理ICP备案 | 支持多语言 | 隐私政策 | 服务协议
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('mobile-menu-btn').addEventListener('click', function() {
+      document.getElementById('main-nav').classList.toggle('active');
+    });
+
+    function showNewsTab(tabType) {
+        // 隐藏所有新闻内容
+        const allContents = document.querySelectorAll('.news-content');
+        allContents.forEach(content => {
+          content.classList.remove('active');
+        });
+        
+        // 移除所有标签的激活状态
+        const allTabs = document.querySelectorAll('.news-tab');
+        allTabs.forEach(tab => {
+          tab.classList.remove('active');
+        });
+        
+        // 显示选中的新闻内容
+        const targetContent = document.getElementById(tabType + '-news');
+        if (targetContent) {
+          targetContent.classList.add('active');
+        }
+        
+        // 激活选中的标签
+        const targetTab = event.target.closest('.news-tab');
+        if (targetTab) {
+          targetTab.classList.add('active');
+        }
+      }
+
+      function showMoreNews(newsType) {
+        // 模拟加载更多新闻数据
+        const moreNewsData = {
+          government: [
+            {
+              date: '2025-01-11',
+              title: '国家发改委发布农业现代化发展规划',
+              summary: '为推进农业现代化建设，国家发改委发布了新的农业现代化发展规划，明确了未来五年的发展目标...',
+              source: '国家发改委'
+            },
+            {
+              date: '2025-01-10',
+              title: '商务部出台电商平台规范管理办法',
+              summary: '为规范电商平台经营行为，保护消费者权益，商务部正式出台电商平台规范管理办法...',
+              source: '商务部'
+            },
+            {
+              date: '2025-01-09',
+              title: '农业部推进绿色农业发展新举措',
+              summary: '为促进绿色农业发展，减少农业面源污染，农业部推出一系列新举措...',
+              source: '农业农村部'
+            }
+          ],
+          bidding: [
+            {
+              date: '2025-01-11',
+              title: '智慧农业信息系统建设项目招标',
+              summary: '项目编号：ZH2025-004，预算金额：1200万元，报名截止时间：2025年2月25日...',
+              source: '发布机构：科技部采购中心'
+            },
+            {
+              date: '2025-01-10',
+              title: '农产品质量检测设备采购项目',
+              summary: '项目编号：JC2025-005，采购预算：600万元，投标截止时间：2025年2月18日...',
+              source: '发布机构：质检总局采购中心'
+            },
+            {
+              date: '2025-01-08',
+              title: '电商物流配送服务外包项目',
+              summary: '项目编号：WL2025-006，预算金额：400万元，开标时间：2025年2月12日...',
+              source: '发布机构：交通运输部采购中心'
+            }
+          ]
+        };
+
+        const targetContainer = document.querySelector(`#${newsType}-news .news-list`);
+        const moreButton = event.target.closest('.news-more');
+        
+        if (targetContainer && moreNewsData[newsType]) {
+          // 添加新的新闻项
+          moreNewsData[newsType].forEach(news => {
+            const newsItem = document.createElement('div');
+            newsItem.className = 'news-item';
+            newsItem.style.opacity = '0';
+            newsItem.style.transform = 'translateY(20px)';
+            
+            newsItem.innerHTML = `
+              <div class="news-date">${news.date}</div>
+              <h4 class="news-title">
+                <a href="#">${news.title}</a>
+              </h4>
+              <p class="news-summary">${news.summary}</p>
+              <div class="news-source">${news.source}</div>
+            `;
+            
+            targetContainer.appendChild(newsItem);
+            
+            // 添加动画效果
+            setTimeout(() => {
+              newsItem.style.transition = 'all 0.5s ease';
+              newsItem.style.opacity = '1';
+              newsItem.style.transform = 'translateY(0)';
+            }, 100);
+          });
+          
+          // 更改按钮为收回状态
+           if (moreButton) {
+             const button = moreButton.querySelector('.service-btn');
+             button.innerHTML = '收回内容 <i class="fas fa-chevron-up"></i>';
+             button.style.background = '#6c757d';
+             button.disabled = false;
+             button.style.cursor = 'pointer';
+             button.onclick = () => hideMoreNews(newsType);
+           }
+          
+          // 显示成功提示
+          const notification = document.createElement('div');
+          notification.style.cssText = `
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: #28a745;
+            color: white;
+            padding: 1rem 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(40, 167, 69, 0.3);
+            z-index: 1000;
+            font-weight: 600;
+            opacity: 0;
+            transform: translateX(100%);
+            transition: all 0.3s ease;
+          `;
+          notification.innerHTML = `<i class="fas fa-check-circle"></i> 已加载更多${newsType === 'government' ? '政务要闻' : '招标公告'}`;
+          
+          document.body.appendChild(notification);
+          
+          setTimeout(() => {
+            notification.style.opacity = '1';
+            notification.style.transform = 'translateX(0)';
+          }, 100);
+          
+          setTimeout(() => {
+            notification.style.opacity = '0';
+            notification.style.transform = 'translateX(100%)';
+            setTimeout(() => {
+              document.body.removeChild(notification);
+            }, 300);
+          }, 3000);
+         }
+       }
+
+       function hideMoreNews(newsType) {
+         const targetContainer = document.querySelector(`#${newsType}-news .news-list`);
+         const moreButton = event.target.closest('.news-more');
+         
+         if (targetContainer) {
+           // 获取所有新闻项
+           const newsItems = targetContainer.querySelectorAll('.news-item');
+           
+           // 保留前3个原始新闻项，移除后面动态添加的
+           for (let i = newsItems.length - 1; i >= 3; i--) {
+             const item = newsItems[i];
+             item.style.transition = 'all 0.3s ease';
+             item.style.opacity = '0';
+             item.style.transform = 'translateY(-20px)';
+             
+             setTimeout(() => {
+               if (item.parentNode) {
+                 item.parentNode.removeChild(item);
+               }
+             }, 300);
+           }
+           
+           // 恢复按钮到初始状态
+           if (moreButton) {
+             const button = moreButton.querySelector('.service-btn');
+             setTimeout(() => {
+               button.innerHTML = `查看更多${newsType === 'government' ? '政务要闻' : '招标公告'} <i class="fas fa-arrow-right"></i>`;
+               button.style.background = 'linear-gradient(135deg, #e74c3c, #c0392b)';
+               button.disabled = false;
+               button.style.cursor = 'pointer';
+               button.onclick = () => showMoreNews(newsType);
+             }, 300);
+           }
+           
+           // 显示收回成功提示
+           const notification = document.createElement('div');
+           notification.style.cssText = `
+             position: fixed;
+             top: 20px;
+             right: 20px;
+             background: #6c757d;
+             color: white;
+             padding: 1rem 1.5rem;
+             border-radius: 8px;
+             box-shadow: 0 4px 15px rgba(108, 117, 125, 0.3);
+             z-index: 1000;
+             font-weight: 600;
+             opacity: 0;
+             transform: translateX(100%);
+             transition: all 0.3s ease;
+           `;
+           notification.innerHTML = `<i class="fas fa-chevron-up"></i> 已收回${newsType === 'government' ? '政务要闻' : '招标公告'}`;
+           
+           document.body.appendChild(notification);
+           
+           setTimeout(() => {
+             notification.style.opacity = '1';
+             notification.style.transform = 'translateX(0)';
+           }, 100);
+           
+           setTimeout(() => {
+             notification.style.opacity = '0';
+             notification.style.transform = 'translateX(100%)';
+             setTimeout(() => {
+               if (document.body.contains(notification)) {
+                 document.body.removeChild(notification);
+               }
+             }, 300);
+           }, 2000);
+         }
+       }
+    </script>
+</body>
+</html>
+
+
+
+
+
